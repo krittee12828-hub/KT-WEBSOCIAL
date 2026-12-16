@@ -643,6 +643,13 @@ body.adm-open{overflow:hidden}
 .vpw em{font-style:normal;font-size:.8rem;opacity:.7}
 .var-q{flex-wrap:wrap;gap:.35rem}
 @media (max-width:720px){.var-r{grid-template-columns:1fr 1fr auto}.var-r .vu{grid-column:1/3}}
+
+#ws-form .form-a,#prod-form .form-a,#pack-form .form-a,#bulk-form .form-a{position:sticky;bottom:-1.5rem;z-index:2;background:var(--surface);padding:.85rem 0 .15rem;margin-top:.35rem;border-top:1px solid var(--line)}
+.up:not(:has(.pv-mini img)) [data-act="ws-img-rm"]{display:none}
+.lk-h{display:block;font-size:.78rem;line-height:1.4;margin-top:.3rem;color:var(--muted)}
+.lk-h.ok{color:#1F7A4D}
+.lk-h.bad{color:#B3261E}
+@media (prefers-color-scheme:dark){.lk-h.ok{color:#6FD3A0}.lk-h.bad{color:#FF8A80}}
 </style>
 </head>
 <body>
@@ -1246,7 +1253,32 @@ function act2Submit(e){
  if(id==='pw-form'){e.preventDefault();doChangePw();return true;}
  return act3Submit(e);
 }
+
+const LINK_SEL='#f-url,.vu,[id^="p-link-"]';
+function linkState(v){
+ v=(v||'').trim();if(!v)return null;
+ if(/\s/.test(v)||!/^(https?:\/\/)?[^\s\/]+\.[^\s\/]{2,}/i.test(v))return {c:'bad',t:'ลิงก์นี้ดูไม่ถูกต้อง ตรวจว่าวางครบทั้งลิงก์'};
+ if(/drive\.google\.com|docs\.google\.com/i.test(v))return {c:'ok',t:'✓ Google Drive · ตั้งสิทธิ์ไฟล์เป็น “ทุกคนที่มีลิงก์ (ผู้ชม)” ไม่เช่นนั้นผู้ซื้อเปิดไม่ได้'};
+ if(/canva\.com/i.test(v))return {c:'ok',t:'✓ ลิงก์ Canva · ใช้ลิงก์แชร์แบบเปิดให้คนที่มีลิงก์ดูหรือใช้ได้'};
+ if(/dropbox\.com|onedrive|1drv\.ms|mega\.nz|github\.com/i.test(v))return {c:'ok',t:'✓ ลิงก์ถูกต้อง · ตรวจสิทธิ์การเข้าถึงให้ผู้ซื้อเปิดได้'};
+ return {c:'ok',t:'✓ ลิงก์ถูกต้อง'};
+}
+function linkHint(t){
+ if(t.classList.contains('vu'))return;
+ let h=t.parentElement&&t.parentElement.querySelector(':scope > .lk-h');
+ const st=linkState(t.value);
+ if(!st){if(h)h.remove();return;}
+ if(!h){h=document.createElement('small');h.className='lk-h';h.setAttribute('role','status');t.insertAdjacentElement('afterend',h);}
+ h.className='lk-h '+st.c;h.textContent=st.t;
+}
+function linkNorm(t){
+ let v=t.value.trim();
+ if(v&&!/^https?:\/\//i.test(v)&&linkState(v)&&linkState(v).c==='ok')v='https://'+v;
+ if(v!==t.value)t.value=v;
+ linkHint(t);
+}
 function act2Input(t){
+ if(t.matches&&t.matches(LINK_SEL))linkHint(t);
  if(t.dataset&&/^support\.(promptpay|accountName|payMode|bankName|bankNo|bankHolder)$/.test(t.dataset.bind||''))setTimeout(admSpRefresh,0);
  if(t.id==='sp-cu'){const v=Math.round(Number(t.value)*100)/100;ui.spAmt=(v>0&&v<=50000)?v:0;spUpdateAmt();return true;}
  if(t.id==='pw-new'){const s=t.value?Math.max(1,pwScore(t.value)):0,bar=$('#pw-bar'),tx=$('#pw-txt');
@@ -1256,6 +1288,7 @@ function act2Input(t){
  return act3Input(t);
 }
 function act2Change(t){
+ if(t.matches&&t.matches(LINK_SEL)){linkNorm(t);return false;}
  if(t.id==='lg-show'||t.id==='pw-show'){const ids=t.id==='lg-show'?['lg-pw']:['pw-old','pw-new','pw-cf'];ids.forEach(i=>{const e=$('#'+i);if(e)e.type=t.checked?'text':'password';});return true;}
  if(t.dataset&&t.dataset.sp==='amts'){
   const seen={},arr=t.value.split(/[,\s]+/).map(Number).filter(n=>n>0&&n<=100000&&isFinite(n)).map(n=>Math.round(n*100)/100).filter(n=>seen[n]?false:(seen[n]=true)).slice(0,8);
@@ -1582,22 +1615,24 @@ function wsFormHTML(w){
  <label class="fld" for="f-term">ภาคเรียน<select id="f-term">${opt(TERMS.map(t=>[t,t]),w.term)}</select></label>
  <label class="fld" for="f-pages">จำนวนหน้า<input id="f-pages" type="number" min="0" max="500" value="${+w.pages||0}"></label>
  <label class="fld span2" for="f-note">รายละเอียดสั้น ๆ<textarea id="f-note" rows="2">${esc(w.note)}</textarea></label>
- <label class="fld span2" for="f-price">ราคา (บาท)<input id="f-price" type="number" min="0" step="1" placeholder="เว้นว่าง = ราคาเริ่มต้น ${esc(S.shop.defaultPrice)} บาท" value="${esc(priceVal)}"><small>ใส่ 0 = ฟรี (ลิงก์เปิดให้ทุกคน) ถ้ามีราคา ลิงก์จะถูกเข้ารหัสซ่อนไว้จนกว่าผู้ซื้อจะได้รับรหัสรับไฟล์</small></label>
- <label class="fld span2" for="f-url">ลิงก์ไฟล์${hasLock?' (ใส่ไว้แล้ว เว้นว่างเพื่อใช้ลิงก์เดิม)':''}<input id="f-url" type="text" inputmode="url" placeholder="https://" value="${hasLock?'':esc(w.url)}"></label>
- <div class="fld span2" id="f-admrow" hidden><label for="f-adm">รหัสแอดมิน (เพื่อเข้ารหัสลิงก์ที่ขาย)<input id="f-adm" type="password" autocomplete="current-password"></label></div>
+ <label class="fld span2" for="f-price">ราคา (บาท)<input id="f-price" type="number" min="0" step="1" list="price-list" placeholder="เว้นว่าง = ราคาเริ่มต้น ${esc(S.shop.defaultPrice)} บาท" value="${esc(priceVal)}"><small>ใส่ 0 = ฟรี (ลิงก์เปิดให้ทุกคน) ถ้ามีราคา ลิงก์จะถูกเข้ารหัสซ่อนไว้จนกว่าผู้ซื้อจะได้รับรหัสรับไฟล์</small></label>
+ <label class="fld span2" for="f-url">ลิงก์ไฟล์${hasLock?' (ใส่ไว้แล้ว เว้นว่างเพื่อใช้ลิงก์เดิม)':''}<input id="f-url" name="sx-file-url" type="text" inputmode="url" autocomplete="off" placeholder="https://วางลิงก์ Google Drive / Canva ที่นี่" value="${hasLock?'':esc(w.url)}"></label>
+ <div class="fld span2" id="f-admrow" hidden><label for="f-adm">รหัสแอดมิน (เพื่อเข้ารหัสลิงก์ที่ขาย)<input id="f-adm" name="sx-admin-code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" style="-webkit-text-security:disc;text-security:disc"></label></div>
  <div class="fld span2"><span>ภาพปก (ถ้าไม่ใส่ จะใช้ปกอัตโนมัติตามสาระ)</span><div class="up"><div class="pv-mini" id="f-prev">${prevMini()}</div><label class="btn sm" for="f-file">${ic('upload',16)} เลือกภาพ</label><input id="f-file" type="file" accept="image/*" data-upload="ws-img" hidden><button type="button" class="btn sm ghost" data-act="ws-img-rm">ลบภาพ</button></div></div>
+ <datalist id="price-list">${[0,19,29,39,49,59,79,99,149,199,299].map(v=>`<option value="${v}">`).join('')}</datalist>
  <p class="err" id="f-err" role="alert"></p>
- <div class="form-a"><button type="button" class="btn" data-act="close-modal">ยกเลิก</button><button type="submit" class="btn pri">บันทึกใบงาน</button></div></form>`;
+ <div class="form-a"><button type="button" class="btn" data-act="close-modal">ยกเลิก</button>${ui.wsEdit.id?'':'<button type="button" class="btn" data-act="ws-save-more">บันทึกและเพิ่มอีก</button>'}<button type="submit" class="btn pri">บันทึกใบงาน</button></div></form>`;
 }
 function prevMini(){const i=safeImg(ui.wsEdit&&ui.wsEdit.img);return i?`<img src="${i}" alt="">`:ic('image',22);}
 function openWsModal(id){
  const w=id?S.worksheets.find(x=>x.id===id):null;
- const base=w||{id:'',grade:ui.grades[0]||'ป.1',strand:(ui.strand!=='all'?ui.strand:S.strands[0].id),title:'',term:'เทอม 1',pages:4,note:'',url:'',img:'',price:null,lock:''};
+ const L=ui.last||{};
+ const base=w||{id:'',grade:L.grade||ui.grades[0]||'ป.1',strand:L.strand&&S.strands.some(x=>x.id===L.strand)?L.strand:(ui.strand!=='all'?ui.strand:S.strands[0].id),title:'',term:L.term||'เทอม 1',pages:4,note:'',url:'',img:'',price:null,lock:''};
  ui.wsEdit={id:w?w.id:null,img:base.img||''};
- openModal(wsFormHTML(base));
+ openModal(wsFormHTML(base),'md2');
  const t=$('#f-title');if(t)t.focus();
 }
-async function saveWs(){
+async function saveWs(keep){
  const title=$('#f-title').value.trim(),err=$('#f-err');
  if(!title){err.textContent='กรุณาใส่ชื่อใบงาน';$('#f-title').focus();return;}
  const id=ui.wsEdit.id||('w'+uid()),existing=ui.wsEdit.id?S.worksheets.find(x=>x.id===id):null;
@@ -1619,7 +1654,9 @@ async function saveWs(){
   }
  }else rec.url=url;
  if(existing)Object.assign(existing,rec);else S.worksheets.push(Object.assign({id},rec));
- closeModal();touch();render();renderAdm();toast('บันทึกใบงานแล้ว');
+ ui.last={grade:rec.grade,strand:rec.strand,term:rec.term};
+ closeModal();touch();render();renderAdm();toast('บันทึกใบงานแล้ว'+(keep?' · เพิ่มรายการถัดไปได้เลย':''));
+ if(keep)setTimeout(()=>openWsModal(null),0);
 }
 
 /* ================= settings panel ================= */
@@ -2403,7 +2440,7 @@ function admCatalog(){
 
 const VAR_QUICK=['PDF','Word','PowerPoint','Excel','Canva','ZIP ชุดไฟล์','วิดีโอ','ลิงก์อ่านออนไลน์'];
 function varRowHTML(v,price,url){
- return `<div class="var-r" data-vid="${esc(v.id)}"><input class="vl" type="text" placeholder="ชื่อรูปแบบ เช่น PDF / Word" value="${esc(v.label)}" aria-label="ชื่อรูปแบบไฟล์"><span class="vpw"><input class="vp" id="p-price-${esc(v.id)}" type="number" min="0" step="1" inputmode="numeric" placeholder="ไม่ขาย" value="${esc(price)}" aria-label="ราคา (บาท)"><em>บาท</em></span><input class="vu" id="p-link-${esc(v.id)}" type="text" inputmode="url" placeholder="ลิงก์ไฟล์ https://" value="${esc(url||'')}" autocomplete="off" aria-label="ลิงก์ไฟล์"><button type="button" class="ib" data-act="var-rm" aria-label="ลบรูปแบบนี้">${ic('trash',16)}</button></div>`;
+ return `<div class="var-r" data-vid="${esc(v.id)}"><input class="vl" type="text" placeholder="ชื่อรูปแบบ เช่น PDF / Word" value="${esc(v.label)}" aria-label="ชื่อรูปแบบไฟล์"><span class="vpw"><input class="vp" id="p-price-${esc(v.id)}" type="number" min="0" step="1" inputmode="numeric" list="price-list" placeholder="ไม่ขาย" value="${esc(price)}" aria-label="ราคา (บาท)"><em>บาท</em></span><input class="vu" id="p-link-${esc(v.id)}" name="sx-link-${esc(v.id)}" type="text" inputmode="url" placeholder="ลิงก์ไฟล์ https://" value="${esc(url||'')}" autocomplete="off" aria-label="ลิงก์ไฟล์"><button type="button" class="ib" data-act="var-rm" aria-label="ลบรูปแบบนี้">${ic('trash',16)}</button></div>`;
 }
 function varEditorHTML(p){
  const vars=(p.vars&&p.vars.length)?p.vars:[{id:'v'+uid(),label:'ไฟล์ PDF'}];
@@ -2418,8 +2455,8 @@ function readVars(){
 }
 function prodFormHTML(kind,p){
  const cfg=cfgK(kind,p),opt=(arr,sel)=>arr.map(a=>`<option value="${esc(a[0])}"${a[0]===sel?' selected':''}>${esc(a[1])}</option>`).join('');
- const priceRows=cfg.opts.map(([k,label,sl])=>{const v=p.price&&p.price[k]!=null?p.price[k]:'';return `<label class="pr-r" for="p-price-${k}"><span><b>${esc(label)}</b>${sl.length>1?`<small>ผู้ซื้อได้ ${sl.map(s=>slotLab(cfg,s)).join(' + ')}</small>`:''}</span><input id="p-price-${k}" type="number" min="0" step="1" inputmode="numeric" placeholder="ไม่ขาย" value="${esc(v)}"><em>บาท</em></label>`;}).join('');
- const linkRows=cfg.slots.map(([s,l])=>`<label class="fld span2" for="p-link-${s}">${esc(l)}<input id="p-link-${s}" type="text" inputmode="url" placeholder="https://" autocomplete="off"></label>`).join('');
+ const priceRows=cfg.opts.map(([k,label,sl])=>{const v=p.price&&p.price[k]!=null?p.price[k]:'';return `<label class="pr-r" for="p-price-${k}"><span><b>${esc(label)}</b>${sl.length>1?`<small>ผู้ซื้อได้ ${sl.map(s=>slotLab(cfg,s)).join(' + ')}</small>`:''}</span><input id="p-price-${k}" type="number" min="0" step="1" inputmode="numeric" list="price-list" placeholder="ไม่ขาย" value="${esc(v)}"><em>บาท</em></label>`;}).join('');
+ const linkRows=cfg.slots.map(([s,l])=>`<label class="fld span2" for="p-link-${s}">${esc(l)}<input id="p-link-${s}" name="sx-link-${s}" type="text" inputmode="url" placeholder="https://วางลิงก์ที่นี่" autocomplete="off"></label>`).join('');
  return `${xBtn}<h2 class="md-h">${ui.wsEdit.id?'แก้ไข':'เพิ่ม'}${cfg.name}</h2><form id="prod-form" class="form" autocomplete="off" novalidate>
  <label class="fld span2" for="p-title">ชื่อ${cfg.name}<input id="p-title" type="text" value="${esc(p.title)}"></label>
  <label class="fld" for="p-grade">ระดับชั้น<select id="p-grade">${opt((cfg.anyGrade?[['ทุกระดับ','ทุกระดับ']]:[]).concat(GRADES.map(g=>[g,g])),p.grade)}</select></label>
@@ -2431,19 +2468,20 @@ function prodFormHTML(kind,p){
  <fieldset class="fs span2"><legend>ลิงก์ไฟล์ (ส่งให้ผู้ซื้อทางอีเมลหลังตรวจยอด)</legend>${linkRows}</fieldset>`}
  <label class="chk span2"><input type="checkbox" id="p-on"${p.on===false?'':' checked'}> แสดงบนหน้าเพจ (ปิดไว้ = ซ่อนจากผู้เข้าชม แต่ยังอยู่ในหลังบ้าน)</label>
  <div class="fld span2"><span>ภาพปก (ถ้าไม่ใส่ จะใช้ปกอัตโนมัติตามสาระ)</span><div class="up"><div class="pv-mini" id="f-prev">${prevMini()}</div><label class="btn sm" for="f-file">${ic('upload',16)} เลือกภาพ</label><input id="f-file" type="file" accept="image/*" data-upload="ws-img" hidden><button type="button" class="btn sm ghost" data-act="ws-img-rm">ลบภาพ</button></div></div>
+ <datalist id="price-list">${[0,19,29,39,49,59,79,99,149,199,299].map(v=>`<option value="${v}">`).join('')}</datalist>
  <p class="err" id="p-err" role="alert"></p>
- <div class="form-a"><button type="button" class="btn" data-act="close-modal">ยกเลิก</button><button type="submit" class="btn pri" id="p-save">บันทึก${cfg.name}</button></div></form>`;
+ <div class="form-a"><button type="button" class="btn" data-act="close-modal">ยกเลิก</button>${ui.wsEdit.id?'':'<button type="button" class="btn" data-act="prod-save-more">บันทึกและเพิ่มอีก</button>'}<button type="submit" class="btn pri" id="p-save">บันทึก${cfg.name}</button></div></form>`;
 }
 function openProdModal(kind,id){
  const cfg=PROD[kind],p=id?S[cfg.list].find(x=>x.id===id):null;
- const base=p||{id:'',on:true,title:'',grade:PROD[kind].anyGrade?'ทุกระดับ':(ui.grades[0]||'ป.4'),strand:PROD[kind].anyGrade?'gen':S.strands[0].id,term:'เทอม 1',pages:0,note:'',cat:'',img:'',price:{},link:{}};
+ const L=ui.last||{},base=p||{id:'',on:true,title:'',grade:PROD[kind].anyGrade?'ทุกระดับ':(L.grade||ui.grades[0]||'ป.4'),strand:PROD[kind].anyGrade?'gen':(L.strand&&S.strands.some(x=>x.id===L.strand)?L.strand:S.strands[0].id),term:L.term||'เทอม 1',pages:0,note:'',cat:'',img:'',price:{},link:{}};
  ui.prodKind=kind;ui.wsEdit={id:p?p.id:null,img:base.img||''};
  openModal(prodFormHTML(kind,base),'md2');
  const t=$('#p-title');if(t)t.focus();
  if(p){const sv=$('#p-save');if(sv)sv.disabled=true;
   Promise.all(cfgK(kind,p).slots.map(async([s])=>{const l=await slotPlain(p.id+'_'+s);const el=$('#p-link-'+s);if(el&&l&&!el.value)el.value=l;})).then(()=>{const b=$('#p-save');if(b)b.disabled=false;},()=>{const b=$('#p-save');if(b)b.disabled=false;});}
 }
-async function saveProd(){
+async function saveProd(keep){
  const kind=ui.prodKind,cfg=PROD[kind],err=$('#p-err');
  const title=$('#p-title').value.trim();
  if(!title){err.textContent='กรุณาใส่ชื่อ'+cfg.name;$('#p-title').focus();return;}
@@ -2470,7 +2508,8 @@ async function saveProd(){
  if(cfg.flex){rec.vars=vars;rec.cat=($('#p-cat').value||'').trim();}
  const list=S[cfg.list],ex=isNew?null:list.find(x=>x.id===id);
  if(ex)Object.assign(ex,rec);else list.push(rec);
- closeModal();touch();render();renderAdm();
+ if(!cfg.anyGrade)ui.last={grade:rec.grade,strand:rec.strand,term:rec.term};
+ closeModal();touch();render();renderAdm();if(keep)setTimeout(()=>openProdModal(kind,null),0);
  toast(paidNoLink?'บันทึกแล้ว แต่ยังมีแบบที่ขายแล้วไม่มีลิงก์ไฟล์ ใส่ลิงก์ก่อนส่งให้ผู้ซื้อ':'บันทึก'+cfg.name+'แล้ว');
 }
 
@@ -2508,10 +2547,11 @@ function openBulkModal(kind){
   <label class="fld" for="bk-kind">ประเภท<select id="bk-kind">${opt(PROD_ORDER.map(k=>[k,PROD[k].name]),kind)}</select></label>
   <label class="fld" for="bk-grade">ระดับชั้น (ใช้กับทุกรายการ)<select id="bk-grade">${opt([['ทุกระดับ','ทุกระดับ']].concat(GRADES.map(g=>[g,g])),PROD[kind].anyGrade?'ทุกระดับ':(ui.grades[0]||'ป.4'))}</select></label>
   <label class="fld" for="bk-strand">สาระการเรียนรู้<select id="bk-strand">${opt([['gen','ทั่วไป / ไม่ระบุสาระ']].concat(S.strands.map(x=>[x.id,x.short])),PROD[kind].anyGrade?'gen':S.strands[0].id)}</select></label>
-  <label class="fld" for="bk-price">ราคาเริ่มต้น (บาท) สำหรับบรรทัดที่ไม่ได้ระบุราคา<input id="bk-price" type="number" min="0" step="1" inputmode="numeric" placeholder="เว้นว่าง = ยังไม่เปิดขาย"></label>
+  <label class="fld" for="bk-price">ราคาเริ่มต้น (บาท) สำหรับบรรทัดที่ไม่ได้ระบุราคา<input id="bk-price" type="number" min="0" step="1" inputmode="numeric" list="price-list" placeholder="เว้นว่าง = ยังไม่เปิดขาย"></label>
   <label class="fld span2" for="bk-label" id="bk-labelw"${kind==='other'?'':' hidden'}>ชื่อรูปแบบไฟล์ (สำหรับ “ไฟล์อื่น ๆ”)<input id="bk-label" type="text" value="ไฟล์ PDF"></label>
   <label class="fld span2" for="bk-text">วางรายการ บรรทัดละ 1 รายการ<textarea id="bk-text" rows="8" placeholder="ข้อสอบกลางภาค ป.4 เทอม 1 | 39 | https://drive.google.com/...&#10;ข้อสอบปลายภาค ป.4 เทอม 1 | 49 | https://drive.google.com/...&#10;(รูปแบบ: ชื่อ | ราคา | ลิงก์ ราคาและลิงก์ไม่ใส่ก็ได้ พิมพ์ฟรีหรือ 0 = แจกฟรี)"></textarea></label>
   <p class="muted small span2">ลิงก์ที่วางจะเข้ารหัสแบบเดียวกับการเพิ่มทีละรายการ ระบบจะสร้างรายการใหม่ให้ทั้งหมด รายการที่ไม่มีลิงก์หรือราคาไปเติมต่อได้ที่ปุ่มแก้ไข (ข้อสอบ + เฉลย และรูปแบบอื่นของแต่ละประเภทก็ไปเพิ่มที่ปุ่มแก้ไข)</p>
+  <datalist id="price-list">${[0,19,29,39,49,59,79,99,149,199,299].map(v=>`<option value="${v}">`).join('')}</datalist>
   <p class="err span2" id="bk-err" role="alert"></p>
   <div class="form-a"><button type="button" class="btn" data-act="close-modal">ยกเลิก</button><button type="submit" class="btn pri" id="bk-save">สร้างรายการ</button></div></form>`,'md2');
  const k=$('#bk-kind');if(k)k.addEventListener('change',()=>{const o=PROD[k.value];$('#bk-labelw').hidden=k.value!=='other';$('#bk-grade').value=o.anyGrade?'ทุกระดับ':(GRADES.includes($('#bk-grade').value)?$('#bk-grade').value:(ui.grades[0]||'ป.4'));$('#bk-strand').value=o.anyGrade?'gen':($('#bk-strand').value==='gen'?S.strands[0].id:$('#bk-strand').value);});
@@ -2650,6 +2690,8 @@ function ntShow(r){
 function act3(a,el,d){
  switch(a){
   case 'add-prod':openProdModal(d.k,null);break;
+  case 'ws-save-more':saveWs(true);break;
+  case 'prod-save-more':saveProd(true);break;
   case 'var-add':{const box=$('#var-rows');if(!box)break;if(box.children.length>=8){toast('เพิ่มได้สูงสุด 8 รูปแบบ');break;}box.insertAdjacentHTML('beforeend',varRowHTML({id:'v'+uid(),label:d.l||''},'',''));const r=box.lastElementChild,f=r.querySelector(d.l?'.vp':'.vl');if(f)f.focus();break;}
   case 'var-rm':{const r=el.closest('.var-r'),box=$('#var-rows');if(r&&box){if(box.children.length<=1){r.querySelectorAll('input').forEach(x=>{x.value='';});}else r.remove();}break;}
   case 'bulk-open':openBulkModal(d.k);break;
