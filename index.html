@@ -636,6 +636,13 @@ body.adm-open{overflow:hidden}
 .kv-sep{margin:.7rem 0 .25rem;font-size:.82rem;font-weight:700;color:var(--muted,#666);border-top:1px dashed currentColor;padding-top:.6rem;opacity:.85}
 .pay.one{grid-template-columns:minmax(0,1fr)}
 .sp-card:not(:has(.sp-qr)){grid-template-columns:minmax(0,1fr)}
+
+.var-r{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.7fr) minmax(0,1.8fr) auto;gap:.4rem;align-items:center;margin:.4rem 0}
+.var-r input{width:100%;min-width:0}
+.vpw{display:flex;align-items:center;gap:.3rem}
+.vpw em{font-style:normal;font-size:.8rem;opacity:.7}
+.var-q{flex-wrap:wrap;gap:.35rem}
+@media (max-width:720px){.var-r{grid-template-columns:1fr 1fr auto}.var-r .vu{grid-column:1/3}}
 </style>
 </head>
 <body>
@@ -740,8 +747,8 @@ const PRESETS={
   dark:{bg:'#1B130A',surface:'#281C10',surface2:'#352616',ink:'#FBEFDD',muted:'#C4A98A',line:'#4B3820',accent:'#FFA33A',accent2:'#7FA8F0'}}
 };
 
-const NAVKEY={hero:'navHome',preview:'navPreview',kits:'navKits',list:'navList',how:'navHow',samples:'navSamples',features:'navFeatures',reviews:'navReviews',support:'navSupport',contact:'navContact',plans:'navPlans',media:'navMedia',packs:'navPacks'};
-const SECNAME={hero:'ส่วนหัว (หน้าแรก)',list:'รายการใบงาน',how:'วิธีสั่งซื้อและปลดล็อค',samples:'ตัวอย่างหน้าใบงาน',features:'จุดเด่น',reviews:'เสียงตอบรับ',preview:'ตัวอย่างใบงานตามระดับชั้น',kits:'สไลด์ 3D และแผนการสอน',support:'สนับสนุนผู้พัฒนา',contact:'ติดต่อ',plans:'แผนการสอน',media:'สื่อการสอน',packs:'แพ็กเกจเหมา'};
+const NAVKEY={hero:'navHome',preview:'navPreview',kits:'navKits',list:'navList',how:'navHow',samples:'navSamples',features:'navFeatures',reviews:'navReviews',support:'navSupport',contact:'navContact',plans:'navPlans',media:'navMedia',exams:'navExams',books:'navBooks',others:'navOthers',packs:'navPacks'};
+const SECNAME={hero:'ส่วนหัว (หน้าแรก)',list:'รายการใบงาน',how:'วิธีสั่งซื้อและปลดล็อค',samples:'ตัวอย่างหน้าใบงาน',features:'จุดเด่น',reviews:'เสียงตอบรับ',preview:'ตัวอย่างใบงานตามระดับชั้น',kits:'สไลด์ 3D และแผนการสอน',support:'สนับสนุนผู้พัฒนา',contact:'ติดต่อ',plans:'แผนการสอน',media:'สไลด์และสื่อการสอน',exams:'ข้อสอบ',books:'หนังสือ / e-book',others:'ไฟล์อื่น ๆ',packs:'แพ็กเกจเหมา'};
 
 /* sample worksheet pages (layout examples) */
 const MOCK={
@@ -761,7 +768,7 @@ function defaults(){
   v:1,
   theme:{preset:'chart',mode:'auto',accent:null,accent2:null,bg:null,headFont:'Chonburi',bodyFont:'Sarabun',scale:1,radius:16,width:1120,cols:3},
   heroImg:'',
-  sections:[{id:'hero',on:true},{id:'preview',on:true},{id:'kits',on:true},{id:'list',on:true},{id:'plans',on:true},{id:'media',on:true},{id:'packs',on:true},{id:'how',on:true},{id:'samples',on:false},{id:'features',on:true},{id:'reviews',on:false},{id:'support',on:true},{id:'contact',on:true}],
+  sections:[{id:'hero',on:true},{id:'preview',on:true},{id:'kits',on:true},{id:'list',on:true},{id:'plans',on:true},{id:'media',on:true},{id:'exams',on:true},{id:'books',on:true},{id:'others',on:true},{id:'packs',on:true},{id:'how',on:true},{id:'samples',on:false},{id:'features',on:true},{id:'reviews',on:false},{id:'support',on:true},{id:'contact',on:true}],
   text:{
    brand:'SOCIAL.ATLAS',brandSub:'Portfolio ใบงานสังคมศึกษา',
    navHome:'หน้าแรก',navList:'รายการใบงาน',navSamples:'ตัวอย่าง',navFeatures:'จุดเด่น',navReviews:'เสียงตอบรับ',navContact:'ติดต่อ',navPreview:'ตัวอย่างใบงาน',navKits:'สไลด์ & แผน',kTitle:'สไลด์ 3 มิติ อินโฟกราฟิก และแผนการสอน',kSub:'ชุดสื่อตัวอย่างครบ 5 สาระ ทุกระดับชั้น เลือกดูสไลด์ ดาวน์โหลด PowerPoint แก้ไขได้ พร้อมแผนการสอนแบบ PDF และ Word',navSupport:'สนับสนุน',
@@ -778,7 +785,7 @@ function defaults(){
    reviewsTitle:'เสียงตอบรับ',reviewsSub:'ความคิดเห็นจากครู ผู้ปกครอง และนักเรียน',
    contactTitle:'สนใจใบงานชุดไหน ทักมาคุยกันได้',contactSub:'สอบถามรายละเอียด ขอไฟล์ หรือแนะนำหัวข้อที่อยากให้เพิ่ม',
    footSlogan:'ใบงานสังคมศึกษา สำหรับครูและนักเรียนทุกระดับชั้น',footCopy:'© 2026 SOCIAL.ATLAS · สงวนลิขสิทธิ์',
-   navHow:'วิธีสั่งซื้อ',howTitle:'วิธีสั่งซื้อและรับไฟล์',howSub:'ชำระเงินผ่านพร้อมเพย์หรือเลขบัญชีธนาคาร แล้วรับลิงก์ไฟล์ทางอีเมล',navPlans:'แผนการสอน',navMedia:'สื่อการสอน',navPacks:'แพ็กเกจ',plansTitle:'แผนการสอน',plansSub:'แผนการสอนพร้อมใช้ เลือกรับเป็น PDF อย่างเดียว หรือ PDF พร้อมไฟล์ Word ไว้แก้ไขเอง',mediaTitle:'สื่อการสอน',mediaSub:'สื่อประกอบการสอนพร้อมใช้ เลือกรับเป็นลิงก์ Canva ไฟล์ PowerPoint หรือ PDF ตามที่ต้องการ',packsTitle:'แพ็กเกจเหมา',packsSub:'รวมหลายรายการในราคาพิเศษ ซื้อครั้งเดียวได้ลิงก์ครบทุกไฟล์ในแพ็กเกจ'
+   navHow:'วิธีสั่งซื้อ',howTitle:'วิธีสั่งซื้อและรับไฟล์',howSub:'ชำระเงินผ่านพร้อมเพย์หรือเลขบัญชีธนาคาร แล้วรับลิงก์ไฟล์ทางอีเมล',navPlans:'แผนการสอน',navMedia:'สไลด์/สื่อการสอน',navPacks:'แพ็กเกจ',examsTitle:'ข้อสอบ',examsSub:'ข้อสอบพร้อมใช้ พร้อมเฉลย เลือกรับเป็น PDF หรือ Word ไว้แก้ไขเอง',booksTitle:'หนังสือและ e-book',booksSub:'หนังสือประกอบการเรียนการสอน เลือกรับเป็น PDF ePub หรือลิงก์อ่านออนไลน์',othersTitle:'ไฟล์อื่น ๆ',othersSub:'สื่อและไฟล์เสริมอื่น ๆ สำหรับครูและนักเรียน',navExams:'ข้อสอบ',navBooks:'หนังสือ',navOthers:'ไฟล์อื่น ๆ',plansTitle:'แผนการสอน',plansSub:'แผนการสอนพร้อมใช้ เลือกรับเป็น PDF อย่างเดียว หรือ PDF พร้อมไฟล์ Word ไว้แก้ไขเอง',mediaTitle:'สไลด์และสื่อการสอน',mediaSub:'สไลด์และสื่อประกอบการสอนพร้อมใช้ เลือกรับเป็นลิงก์ Canva ไฟล์ PowerPoint หรือ PDF ตามที่ต้องการ',packsTitle:'แพ็กเกจเหมา',packsSub:'รวมหลายรายการในราคาพิเศษ ซื้อครั้งเดียวได้ลิงก์ครบทุกไฟล์ในแพ็กเกจ'
   },
   uses:[
    {t:'ก่อนเรียน',d:'ปูพื้นความรู้และชวนคิดก่อนเข้าเนื้อหา'},
@@ -789,7 +796,7 @@ function defaults(){
    {t:'ทบทวนก่อนสอบ',d:'ฝึกทำซ้ำเพื่อทบทวนก่อนสอบ'}
   ],
   how:[
-   {t:'เลือกสินค้า',d:'เลือกใบงาน แผนการสอน (PDF หรือ PDF + Word) สื่อการสอน หรือแพ็กเกจเหมา ใส่ตะกร้าได้หลายรายการในครั้งเดียว'},
+   {t:'เลือกสินค้า',d:'เลือกใบงาน แผนการสอน สไลด์ ข้อสอบ หนังสือ หรือแพ็กเกจเหมา ใส่ตะกร้าได้หลายรายการในครั้งเดียว'},
    {t:'กรอกอีเมลและสแกนชำระเงิน',d:'ใส่อีเมลสำหรับรับลิงก์ไฟล์ (จำเป็น) แล้วสแกน QR พร้อมเพย์ หรือโอนเข้าเลขบัญชีธนาคาร ตามยอดที่ระบบคำนวณให้ โอนให้ตรงทุกบาท'},
    {t:'แจ้งโอนและส่งสลิป',d:'กด “โอนแล้ว แจ้งผู้ขาย” ระบบแจ้งผู้ขายให้ (หรือให้คัดลอกข้อความออเดอร์ส่งเอง) แล้วส่งสลิปการโอนตามช่องทางที่ระบุ'},
    {t:'รับลิงก์ทางอีเมล',d:'ผู้ขายตรวจยอดโอนแล้วส่งลิงก์ไฟล์ไปที่อีเมลที่คุณกรอกไว้ ถ้าไม่พบให้ดูในกล่องสแปมหรือแจ้งผู้ขายพร้อมรหัสออเดอร์'}
@@ -804,6 +811,7 @@ function defaults(){
    {id:'mdemo1',on:false,title:'สื่อประกอบการสอนภูมิศาสตร์ ป.4 (ตัวอย่าง)',grade:'ป.4',strand:'geo',term:'',pages:20,note:'ตัวอย่างรายการ ตั้งราคาแยกลิงก์ Canva, PPT และ PDF',img:'',price:{canva:39,ppt:59,pdf:29},link:{}},
    {id:'mdemo2',on:false,title:'สื่อประกอบการสอนประวัติศาสตร์ ม.1 (ตัวอย่าง)',grade:'ม.1',strand:'his',term:'',pages:24,note:'ตัวอย่างรายการ แก้ไขหรือลบได้',img:'',price:{canva:49,ppt:69,pdf:39},link:{}}
   ],
+  exams:[],books:[],others:[],
   packs:[
    {id:'kdemo1',on:false,title:'แพ็กเกจเหมา ป.4 (ตัวอย่าง)',note:'ตัวอย่างแพ็กเกจ รวมแผนการสอน (PDF + Word) และสื่อ (PPT) ในราคาพิเศษ กำหนดราคาเองได้',price:99,items:['pdemo1_both','mdemo1_ppt'],img:''},
   ],
@@ -1002,13 +1010,15 @@ function spSavePng(){
  catch(e){toast('บันทึกรูปไม่ได้ ลองแคปหน้าจอแทน');}
 }
 
-const HOW_V2=[{"t":"เลือกสินค้า","d":"เลือกใบงาน แผนการสอน (PDF หรือ PDF + Word) สื่อการสอน หรือแพ็กเกจเหมา ใส่ตะกร้าได้หลายรายการในครั้งเดียว"},{"t":"กรอกอีเมลและสแกนชำระเงิน","d":"ใส่อีเมลสำหรับรับลิงก์ไฟล์ (จำเป็น) แล้วสแกน QR พร้อมเพย์ หรือโอนเข้าเลขบัญชีธนาคาร ตามยอดที่ระบบคำนวณให้ โอนให้ตรงทุกบาท"},{"t":"แจ้งโอนและส่งสลิป","d":"กด “โอนแล้ว แจ้งผู้ขาย” ระบบแจ้งผู้ขายให้ (หรือให้คัดลอกข้อความออเดอร์ส่งเอง) แล้วส่งสลิปการโอนตามช่องทางที่ระบุ"},{"t":"รับลิงก์ทางอีเมล","d":"ผู้ขายตรวจยอดโอนแล้วส่งลิงก์ไฟล์ไปที่อีเมลที่คุณกรอกไว้ ถ้าไม่พบให้ดูในกล่องสแปมหรือแจ้งผู้ขายพร้อมรหัสออเดอร์"}];
+const HOW_V2=[{"t":"เลือกสินค้า","d":"เลือกใบงาน แผนการสอน สไลด์ ข้อสอบ หนังสือ หรือแพ็กเกจเหมา ใส่ตะกร้าได้หลายรายการในครั้งเดียว"},{"t":"กรอกอีเมลและสแกนชำระเงิน","d":"ใส่อีเมลสำหรับรับลิงก์ไฟล์ (จำเป็น) แล้วสแกน QR พร้อมเพย์ หรือโอนเข้าเลขบัญชีธนาคาร ตามยอดที่ระบบคำนวณให้ โอนให้ตรงทุกบาท"},{"t":"แจ้งโอนและส่งสลิป","d":"กด “โอนแล้ว แจ้งผู้ขาย” ระบบแจ้งผู้ขายให้ (หรือให้คัดลอกข้อความออเดอร์ส่งเอง) แล้วส่งสลิปการโอนตามช่องทางที่ระบุ"},{"t":"รับลิงก์ทางอีเมล","d":"ผู้ขายตรวจยอดโอนแล้วส่งลิงก์ไฟล์ไปที่อีเมลที่คุณกรอกไว้ ถ้าไม่พบให้ดูในกล่องสแปมหรือแจ้งผู้ขายพร้อมรหัสออเดอร์"}];
 function migrate(){
  const addAfter=(id,after)=>{if(S.sections.some(x=>x.id===id))return false;const i=S.sections.findIndex(x=>x.id===after);S.sections.splice(i<0?0:i+1,0,{id,on:true});return true;};
  if(addAfter('preview','hero')){const sm=S.sections.find(x=>x.id==='samples');if(sm)sm.on=false;}
  if(!S.sections.some(x=>x.id==='support')){const i=S.sections.findIndex(x=>x.id==='contact');S.sections.splice(i<0?S.sections.length:i,0,{id:'support',on:true});}
- addAfter('plans','list');addAfter('media','plans');addAfter('packs','media');addAfter('kits','preview');kitInit();
- ['plans','media','packs'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[];});
+ addAfter('plans','list');addAfter('media','plans');addAfter('exams','media');addAfter('books','exams');addAfter('others','books');addAfter('packs','others');addAfter('kits','preview');kitInit();
+ ['plans','media','exams','books','others','packs'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[];});
+ if(S.text.mediaTitle==='สื่อการสอน')S.text.mediaTitle='สไลด์และสื่อการสอน';
+ if(S.text.navMedia==='สื่อการสอน')S.text.navMedia='สไลด์/สื่อการสอน';
  ['shop','support'].forEach(k=>{const o=S[k];if(o){if(!o.payMode)o.payMode=(o.bankOn===false)?'pp':'both';['bankName','bankNo','bankHolder','bankQr'].forEach(f=>{if(typeof o[f]!=='string')o[f]='';});}});
  if(S.text.howSub==='ชำระเงินผ่านพร้อมเพย์ แล้วรับลิงก์ไฟล์ทางอีเมล')S.text.howSub='ชำระเงินผ่านพร้อมเพย์หรือเลขบัญชีธนาคาร แล้วรับลิงก์ไฟล์ทางอีเมล';
  if(S.how&&S.how[1]&&/สแกน QR พร้อมเพย์ตามยอด/.test(S.how[1].d))S.how[1].d=S.how[1].d.replace('สแกน QR พร้อมเพย์ตามยอด','สแกน QR พร้อมเพย์ หรือโอนเข้าเลขบัญชีธนาคาร ตามยอด');
@@ -1127,7 +1137,7 @@ function admHome(){
  const sx=S.sx.items,on=sx.filter(i=>i.on).length,mode=STANDALONE?'ไฟล์ HTML / GitHub':'แพลตฟอร์ม Claude';
  const tile=(l,v)=>`<div class="adm-tile"><span>${l}</span><b>${v}</b></div>`;
  return `${isDefaultPw()?`<div class="note-box warn"><b>ยังใช้รหัสเริ่มต้นอยู่</b> แนะนำให้เปลี่ยนรหัสก่อนเปิดใช้งานจริง <button class="btn sm" data-act="adm-tab" data-t="sec" style="margin-left:.4rem">เปลี่ยนรหัสเดี๋ยวนี้</button></div>`:''}
- <div class="adm-tiles">${tile('ตัวอย่างใบงานที่แสดง',on+' / '+sx.length)}${tile('สินค้าในรายการ',S.worksheets.length+S.plans.length+S.media.length+S.packs.length)}${tile('ออเดอร์รอตรวจยอด',SH.inbox.filter(r=>r.status==='new').length)}${tile('ส่วนสนับสนุน',S.support.enabled?'เปิด':'ปิด')}</div>
+ <div class="adm-tiles">${tile('ตัวอย่างใบงานที่แสดง',on+' / '+sx.length)}${tile('สินค้าในรายการ',S.worksheets.length+allProds().length+S.packs.length)}${tile('ออเดอร์รอตรวจยอด',SH.inbox.filter(r=>r.status==='new').length)}${tile('ส่วนสนับสนุน',S.support.enabled?'เปิด':'ปิด')}</div>
  <section class="adm-grp"><h3>สถานะการบันทึก</h3><p>${ui.dirty?'<b>มีการแก้ไขที่ยังไม่บันทึกขึ้นเพจ</b> ผู้เข้าชมจะยังไม่เห็นการเปลี่ยนแปลง':'ไม่มีการแก้ไขค้างอยู่'} · โหมดบันทึก: ${mode}</p><div class="pbtn"><button class="btn pri" data-act="publish">${ic('save',16)} บันทึกขึ้นเพจ</button></div></section>
  <section class="adm-grp"><h3>ทางลัด</h3><div class="pbtn"><button class="btn" data-act="adm-tab" data-t="catalog">${ic('link',16)} สินค้าและลิงก์</button><button class="btn" data-act="adm-tab" data-t="orders">${ic('receipt',16)} ออเดอร์</button><button class="btn" data-act="adm-tab" data-t="sx">${ic('layers',16)} จัดการตัวอย่างใบงาน</button><button class="btn" data-act="adm-tab" data-t="support">${ic('heart',16)} ตั้งค่าการสนับสนุน</button><button class="btn" data-act="adm-edit">${ic('edit',16)} แก้ไขข้อความบนเพจ</button><button class="btn" data-act="adm-panel">${ic('sliders',16)} ธีมสีและเลย์เอาต์</button></div></section>`;
 }
@@ -1258,7 +1268,7 @@ function act2Change(t){
 
 /* ================= state ================= */
 let S;
-const ui={edit:false,dirty:false,saving:false,grades:[],strand:'all',q:'',wsEdit:null,sxBand:'a',sxView:null,spAmt:0,spOther:false,admTab:'home',admReopen:'',confirmFn:null,pf:{plan:'all',media:'all'},cat:{tab:'ws',grade:'all'},obFilter:'all',obReply:{},obCodes:{},obNote:null,obIn:'',ntOut:'',prodKind:'plan',packEdit:null};
+const ui={edit:false,dirty:false,saving:false,grades:[],strand:'all',q:'',wsEdit:null,sxBand:'a',sxView:null,spAmt:0,spOther:false,admTab:'home',admReopen:'',confirmFn:null,pf:{plan:'all',media:'all',exam:'all',book:'all',other:'all'},cat:{tab:'ws',grade:'all'},obFilter:'all',obReply:{},obCodes:{},obNote:null,obIn:'',ntOut:'',prodKind:'plan',packEdit:null};
 let pubHash='',cap=null;
 /* โหมดสแตนด์อโลน = เปิดนอกแพลตฟอร์ม Claude (เช่น GitHub Pages) บันทึกผ่านดาวน์โหลดไฟล์หรือ commit ไป GitHub */
 const STANDALONE=!(window.claude&&typeof window.claude.use==='function');
@@ -1323,7 +1333,7 @@ function E(path,tag,cls){
  tag=tag||'span';
  return `<${tag}${cls?` class="${cls}"`:''} data-k="${path}" data-ph="พิมพ์ข้อความ"${ui.edit?' contenteditable="true" spellcheck="false"':''}>${esc(getP(S,path))}</${tag}>`;
 }
-const strandOf=id=>S.strands.find(s=>s.id===id)||S.strands[0];
+const strandOf=id=>id==='gen'?{id:'gen',name:'ทั่วไป',short:'ทั่วไป',color:'#64748B'}:(S.strands.find(s=>s.id===id)||S.strands[0]);
 
 function coverHTML(w,s){
  const img=safeImg(w.img);
@@ -1414,7 +1424,7 @@ function contactHTML(){
 function footHTML(){
  return `<footer class="foot"><div class="wrap foot-in"><div>${E('text.brand','span','brand-f')}${E('text.footSlogan','p','muted')}</div><p class="muted small">${E('text.footCopy')}</p><span class="foot-r"><button class="adm-link" data-act="adm-open" data-t="home">${ic('lock',14)} ผู้ดูแลระบบ</button><a class="to-top" href="#hero">กลับขึ้นบน ↑</a></span></div></footer>`;
 }
-const SEC={plans:()=>prodSecHTML('plan'),media:()=>prodSecHTML('media'),packs:packsHTML,hero:heroHTML,preview:previewHTML,kits:kitsHTML,list:listHTML,how:howHTML,samples:samplesHTML,features:featuresHTML,reviews:reviewsHTML,support:supportHTML,contact:contactHTML};
+const SEC={plans:()=>prodSecHTML('plan'),media:()=>prodSecHTML('media'),exams:()=>prodSecHTML('exam'),books:()=>prodSecHTML('book'),others:()=>prodSecHTML('other'),packs:packsHTML,hero:heroHTML,preview:previewHTML,kits:kitsHTML,list:listHTML,how:howHTML,samples:samplesHTML,features:featuresHTML,reviews:reviewsHTML,support:supportHTML,contact:contactHTML};
 
 function render(){
  const y=window.scrollY;
@@ -1819,12 +1829,29 @@ const PROD={
   opts:[['pdf','PDF อย่างเดียว',['pdf']],['both','PDF + Word',['pdf','word']]]},
  media:{list:'media',pre:'m',name:'สื่อการสอน',sec:'media',
   slots:[['canva','ลิงก์ Canva'],['ppt','ไฟล์ PowerPoint (PPT)'],['pdf','ไฟล์ PDF']],
-  opts:[['canva','ลิงก์ Canva',['canva']],['ppt','PowerPoint (PPT)',['ppt']],['pdf','PDF',['pdf']]]}
+  opts:[['canva','ลิงก์ Canva',['canva']],['ppt','PowerPoint (PPT)',['ppt']],['pdf','PDF',['pdf']]]},
+ exam:{list:'exams',pre:'e',name:'ข้อสอบ',sec:'exams',
+  slots:[['pdf','ไฟล์ข้อสอบ PDF'],['word','ไฟล์ข้อสอบ Word'],['key','ไฟล์เฉลย PDF']],
+  opts:[['pdf','ข้อสอบ PDF',['pdf']],['full','ข้อสอบ + เฉลย (PDF)',['pdf','key']],['word','ข้อสอบ + เฉลย (Word แก้ไขได้)',['word','key']]]},
+ book:{list:'books',pre:'b',name:'หนังสือ / e-book',sec:'books',anyGrade:true,
+  slots:[['pdf','ไฟล์ PDF'],['epub','ไฟล์ ePub'],['read','ลิงก์อ่านออนไลน์']],
+  opts:[['pdf','PDF',['pdf']],['epub','ePub',['epub']],['read','อ่านออนไลน์',['read']]]},
+ other:{list:'others',pre:'o',name:'ไฟล์อื่น ๆ',sec:'others',anyGrade:true,flex:true,slots:[],opts:[]}
 };
+PROD.media.name='สไลด์ / สื่อการสอน';
+const PROD_ORDER=['plan','media','exam','book','other'];
+const PAGE_LABEL={plan:'จำนวนหน้า',media:'จำนวนสไลด์ / หน้า',exam:'จำนวนข้อ',book:'จำนวนหน้า',other:'จำนวน (หน้า/ข้อ ถ้ามี)'};
+const PAGE_UNIT={plan:' หน้า',media:' สไลด์/หน้า',exam:' ข้อ',book:' หน้า',other:' หน้า/ข้อ'};
+const SECKIND={plans:'plan',media:'media',exams:'exam',books:'book',others:'other'};
+const prodLists=()=>PROD_ORDER.map(k=>S[PROD[k].list]||[]);
+const allProds=()=>[].concat(...prodLists());
+function cfgK(kind,p){const c=PROD[kind];if(!c.flex)return c;const v=(p&&p.vars)||[];return Object.assign({},c,{slots:v.map(x=>[x.id,x.label||'ไฟล์']),opts:v.map(x=>[x.id,x.label||'ไฟล์',[x.id]])});}
+const slotLab=(cfg,sl)=>{const x=cfg.slots.find(a=>a[0]===sl);return x?x[1]:sl;};
 const parseOptPrice=v=>{if(v===''||v==null)return null;const n=Number(v);return isFinite(n)&&n>=0?Math.round(n*100)/100:null;};
-const slotLabel=(kind,s)=>{const x=PROD[kind].slots.find(a=>a[0]===s);return x?x[1]:s;};
-const prodKind=p=>p&&p.id&&p.id[0]==='m'?'media':'plan';
-const findProd=pid=>S.plans.find(x=>x.id===pid)||S.media.find(x=>x.id===pid)||null;
+const prodKind=p=>{const c=p&&p.id&&p.id[0];return c==='m'?'media':c==='e'?'exam':c==='b'?'book':c==='o'?'other':'plan';};
+const cfgOf=p=>cfgK(prodKind(p),p);
+const slotLabel=(p,s)=>slotLab(cfgOf(p),s);
+const findProd=pid=>allProds().find(x=>x.id===pid)||null;
 const EMPTY_REC=()=>({url:'',lock:''});
 function slotInfo(sid){
  if(!sid)return null;
@@ -1832,13 +1859,13 @@ function slotInfo(sid){
  if(w)return {id:w.id,rec:w,title:w.title,label:'',sub:w.grade};
  const i=sid.indexOf('_');if(i<0)return null;
  const p=findProd(sid.slice(0,i));if(!p)return null;
- const kind=prodKind(p),s=sid.slice(i+1);
- if(!PROD[kind].slots.some(a=>a[0]===s))return null;
- return {id:sid,rec:(p.link&&p.link[s])||EMPTY_REC(),title:p.title,label:slotLabel(kind,s),sub:p.grade,prod:p,slot:s};
+ const s=sid.slice(i+1);
+ if(!cfgOf(p).slots.some(a=>a[0]===s))return null;
+ return {id:sid,rec:(p.link&&p.link[s])||EMPTY_REC(),title:p.title,label:slotLabel(p,s),sub:p.grade,prod:p,slot:s};
 }
 function offerOfWs(w){return {oid:w.id,kind:'ws',title:w.title,label:'',sub:w.grade+' · '+strandOf(w.strand).short,price:priceOf(w),slots:[w.id]};}
 function offersOfProd(p,all){
- const kind=prodKind(p),cfg=PROD[kind],out=[];
+ const kind=prodKind(p),cfg=cfgOf(p),out=[];
  cfg.opts.forEach(([k,label,sl])=>{
   const pr=S.shop.enabled?parseOptPrice(p.price&&p.price[k]):null;
   if(pr==null&&!all)return;
@@ -1879,11 +1906,11 @@ function addToCart(oid){
  return true;
 }
 function secShown(id){
- if(id!=='plans'&&id!=='media'&&id!=='packs')return true;
+ if(!SECKIND[id]&&id!=='packs')return true;
  if(!S.shop.enabled)return false;
  if(ui.edit)return true;
  if(id==='packs')return S.packs.some(k=>k.on!==false&&findOffer(k.id)&&findOffer(k.id).price>0&&findOffer(k.id).parts.length);
- const kind=id==='plans'?'plan':'media';
+ const kind=SECKIND[id];
  return S[PROD[kind].list].some(p=>p.on!==false&&offersOfProd(p).length);
 }
 /* ---- แสดงผลบนเพจ ---- */
@@ -1907,10 +1934,10 @@ function prodToolsHTML(id,on,pack){
  return `<div class="card-tools ed-only"><button class="ib" data-act="tog-${k}" data-id="${id}" aria-label="${on===false?'แสดงบนเพจ':'ซ่อนจากเพจ'}" title="${on===false?'แสดงบนเพจ':'ซ่อนจากเพจ'}">${ic(on===false?'unlock':'lock',16)}</button><button class="ib" data-act="edit-${k}" data-id="${id}" aria-label="แก้ไข">${ic('edit',16)}</button><button class="ib" data-act="del-${k}" data-id="${id}" aria-label="ลบ">${ic('trash',16)}</button></div>`;
 }
 function prodCardHTML(p){
- const kind=prodKind(p),s=strandOf(p.strand),cfg=PROD[kind];
- const meta=[kind==='plan'?p.term:'',p.pages?p.pages+(kind==='plan'?' หน้า':' สไลด์/หน้า'):''].filter(Boolean).join(' · ');
+ const kind=prodKind(p),s=strandOf(p.strand),cfg=cfgOf(p);
+ const meta=[(kind==='plan'||kind==='exam')?p.term:'',p.pages?p.pages+PAGE_UNIT[kind]:''].filter(Boolean).join(' · ');
  const offs=offersOfProd(p);
- return `<article class="card prod${p.on===false?' off':''}" style="--c:${esc(s.color)}">${coverHTML(p,s)}${prodToolsHTML(p.id,p.on,false)}<div class="card-b"><div class="tags"><span class="tag solid">${esc(p.grade)}</span><span class="tag">${esc(s.short)}</span><span class="tag kind">${cfg.name}</span>${p.on===false?'<span class="tag off">ซ่อนอยู่</span>':''}</div><h3>${esc(p.title)}</h3>${meta?`<p class="meta">${esc(meta)}</p>`:''}${p.note?`<p class="note">${esc(p.note)}</p>`:''}<ul class="opts">${offs.length?offs.map(offerRowHTML).join(''):'<li class="muted small">ยังไม่ได้ตั้งราคาเปิดขาย</li>'}</ul></div></article>`;
+ return `<article class="card prod${p.on===false?' off':''}" style="--c:${esc(s.color)}">${coverHTML(p,s)}${prodToolsHTML(p.id,p.on,false)}<div class="card-b"><div class="tags"><span class="tag solid">${esc(p.grade)}</span><span class="tag">${esc(s.short)}</span><span class="tag kind">${esc(kind==='other'&&p.cat?p.cat:cfg.name)}</span>${p.on===false?'<span class="tag off">ซ่อนอยู่</span>':''}</div><h3>${esc(p.title)}</h3>${meta?`<p class="meta">${esc(meta)}</p>`:''}${p.note?`<p class="note">${esc(p.note)}</p>`:''}<ul class="opts">${offs.length?offs.map(offerRowHTML).join(''):'<li class="muted small">ยังไม่ได้ตั้งราคาเปิดขาย</li>'}</ul></div></article>`;
 }
 function prodGridInner(kind){
  const cfg=PROD[kind],pf=(ui.pf&&ui.pf[kind])||'all';
@@ -2332,15 +2359,14 @@ async function ghSaveBtn(){
 function allLockHolders(){
  const out=[];
  S.worksheets.forEach(w=>{if(w.lock)out.push(w);});
- [...S.plans,...S.media].forEach(p=>{
-  const kind=prodKind(p);
-  Object.keys(p.link||{}).forEach(s=>{const rec=p.link[s];if(rec&&rec.lock)out.push({id:p.id+'_'+s,title:p.title+' · '+slotLabel(kind,s),get lock(){return rec.lock;},set lock(v){rec.lock=v;}});});
+ allProds().forEach(p=>{
+  Object.keys(p.link||{}).forEach(s=>{const rec=p.link[s];if(rec&&rec.lock)out.push({id:p.id+'_'+s,title:p.title+' · '+slotLabel(p,s),get lock(){return rec.lock;},set lock(v){rec.lock=v;}});});
  });
  return out;
 }
-const slotFreeFor=(p,price,s)=>PROD[prodKind(p)].opts.some(([k,,sl])=>sl.includes(s)&&price[k]!==''&&price[k]!=null&&Number(price[k])===0);
+const slotFreeFor=(p,price,s)=>cfgOf(p).opts.some(([k,,sl])=>sl.includes(s)&&price[k]!==''&&price[k]!=null&&Number(price[k])===0);
 function priceText(p){
- const cfg=PROD[prodKind(p)];
+ const cfg=cfgOf(p);
  const t=cfg.opts.map(([k,label])=>{const v=parseOptPrice(p.price&&p.price[k]);return v==null?'':label+' '+(v>0?baht(v):'ฟรี');}).filter(Boolean);
  return t.length?t.join(' · '):'ยังไม่ตั้งราคา';
 }
@@ -2351,7 +2377,7 @@ function lkChip(sid,label){
 }
 function admCatalog(){
  const t=ui.cat.tab,g=ui.cat.grade;
- const tabs=[['ws','ใบงาน',S.worksheets.length],['plan','แผนการสอน',S.plans.length],['media','สื่อการสอน',S.media.length],['pack','แพ็กเกจเหมา',S.packs.length]];
+ const tabs=[['ws','ใบงาน',S.worksheets.length]].concat(PROD_ORDER.map(k=>[k,PROD[k].name,(S[PROD[k].list]||[]).length]),[['pack','แพ็กเกจเหมา',S.packs.length]]);
  const seg=`<div class="seg" role="group" aria-label="ประเภทสินค้า">${tabs.map(x=>`<button data-act="cat-tab" data-t="${x[0]}" aria-pressed="${t===x[0]}">${x[1]} (${x[2]})</button>`).join('')}</div>`;
  const gradeSel=t==='pack'?'':`<label class="pf">ระดับชั้น <select data-cat-grade aria-label="กรองระดับชั้น"><option value="all">ทั้งหมด</option>${GRADES.map(x=>`<option${x===g?' selected':''}>${x}</option>`).join('')}</select></label>`;
  const gi=x=>g==='all'||x.grade===g;
@@ -2360,33 +2386,49 @@ function admCatalog(){
   addBtn=`<button class="btn pri" data-act="add-ws">${ic('plus',16)} เพิ่มใบงาน</button>`;
   help='ใบงานแต่ละชุดมีช่อง “ลิงก์ไฟล์” ในฟอร์มแก้ไข ใส่ลิงก์ Google Drive / Canva หรือที่เก็บไฟล์ของคุณ ลิงก์ของใบงานที่มีราคาจะถูกเข้ารหัสซ่อนไว้ในเพจ';
   rows=S.worksheets.filter(gi).map(w=>{const pr=priceOf(w);return `<li class="cat-r"><div class="cat-t"><b>${esc(w.title)}</b><span class="muted small">${esc(w.grade)} · ${esc(strandOf(w.strand).short)} · ${S.shop.enabled?(pr?baht(pr):'ฟรี'):'ปิดระบบขาย'}</span></div><div class="cat-s">${lkChip(w.id,'ลิงก์ไฟล์')}</div><div class="cat-a"><button class="ib" data-act="edit-ws" data-id="${w.id}" aria-label="แก้ไข ${esc(w.title)}">${ic('edit',16)}</button><button class="ib" data-act="del-ws" data-id="${w.id}" aria-label="ลบ ${esc(w.title)}">${ic('trash',16)}</button></div></li>`;}).join('');
- }else if(t==='plan'||t==='media'){
+ }else if(PROD[t]){
   const cfg=PROD[t];
   addBtn=`<button class="btn pri" data-act="add-prod" data-k="${t}">${ic('plus',16)} เพิ่ม${cfg.name}</button>`;
-  help=t==='plan'?'แผนการสอนมี 2 แบบให้ผู้ซื้อเลือก: PDF อย่างเดียว หรือ PDF + Word ตั้งราคาแยกกัน เว้นว่าง = ไม่เปิดขายแบบนั้น ใส่ลิงก์ไฟล์ PDF และ Word แยกกัน':'สื่อการสอนมี 3 แบบ: ลิงก์ Canva, PowerPoint (PPT) และ PDF ตั้งราคาแยกกัน ผู้ซื้อเลือกซื้อแบบใดก็ได้ เว้นว่าง = ไม่เปิดขายแบบนั้น';
-  rows=S[cfg.list].filter(gi).map(p=>`<li class="cat-r${p.on===false?' off':''}"><div class="cat-t"><b>${esc(p.title)}</b>${p.on===false?' <span class="tag off">ซ่อนอยู่</span>':''}<span class="muted small">${esc(p.grade)} · ${esc(strandOf(p.strand).short)} · ${esc(priceText(p))}</span></div><div class="cat-s">${cfg.slots.map(([s,l])=>lkChip(p.id+'_'+s,l)).join('')}</div><div class="cat-a"><button class="ib" data-act="tog-prod" data-id="${p.id}" aria-label="${p.on===false?'แสดงบนเพจ':'ซ่อนจากเพจ'}" title="${p.on===false?'แสดงบนเพจ':'ซ่อนจากเพจ'}">${ic(p.on===false?'unlock':'lock',16)}</button><button class="ib" data-act="edit-prod" data-id="${p.id}" aria-label="แก้ไข ${esc(p.title)}">${ic('edit',16)}</button><button class="ib" data-act="del-prod" data-id="${p.id}" aria-label="ลบ ${esc(p.title)}">${ic('trash',16)}</button></div></li>`).join('');
+  help=({plan:'แผนการสอนมี 2 แบบให้ผู้ซื้อเลือก: PDF อย่างเดียว หรือ PDF + Word ตั้งราคาแยกกัน เว้นว่าง = ไม่เปิดขายแบบนั้น',media:'สไลด์และสื่อการสอนมี 3 แบบ: ลิงก์ Canva, PowerPoint (PPT) และ PDF ตั้งราคาแยกกัน เว้นว่าง = ไม่เปิดขายแบบนั้น',exam:'ข้อสอบมี 3 แบบ: ข้อสอบ PDF อย่างเดียว, ข้อสอบ + เฉลย (PDF) และข้อสอบ + เฉลย (Word) ตั้งราคาแยกกัน',book:'หนังสือ / e-book ขายเป็น PDF, ePub หรือลิงก์อ่านออนไลน์ ตั้งราคาแยกกันได้',other:'ไฟล์อื่น ๆ กำหนดรูปแบบไฟล์ ราคา และลิงก์ได้เอง เพิ่มได้หลายรูปแบบ เหมาะกับแบบฝึกหัด สรุปเนื้อหา ใบความรู้ หรือชุดไฟล์ ZIP'})[t];
+  rows=S[cfg.list].filter(gi).map(p=>`<li class="cat-r${p.on===false?' off':''}"><div class="cat-t"><b>${esc(p.title)}</b>${p.on===false?' <span class="tag off">ซ่อนอยู่</span>':''}<span class="muted small">${esc(p.grade)} · ${esc(strandOf(p.strand).short)} · ${esc(priceText(p))}</span></div><div class="cat-s">${cfgOf(p).slots.map(([s,l])=>lkChip(p.id+'_'+s,l)).join('')}</div><div class="cat-a"><button class="ib" data-act="tog-prod" data-id="${p.id}" aria-label="${p.on===false?'แสดงบนเพจ':'ซ่อนจากเพจ'}" title="${p.on===false?'แสดงบนเพจ':'ซ่อนจากเพจ'}">${ic(p.on===false?'unlock':'lock',16)}</button><button class="ib" data-act="edit-prod" data-id="${p.id}" aria-label="แก้ไข ${esc(p.title)}">${ic('edit',16)}</button><button class="ib" data-act="del-prod" data-id="${p.id}" aria-label="ลบ ${esc(p.title)}">${ic('trash',16)}</button></div></li>`).join('');
  }else{
   addBtn=`<button class="btn pri" data-act="add-pack">${ic('plus',16)} เพิ่มแพ็กเกจ</button>`;
   help='แพ็กเกจเหมาคือชุดสินค้าที่ขายรวมในราคาที่คุณกำหนดเอง เลือกรายการจากใบงาน แผนการสอน และสื่อการสอนที่มีอยู่ เพิ่มแพ็กเกจใหม่ได้ทุกเมื่อ ผู้ซื้อจะได้ลิงก์ของทุกรายการในแพ็กเกจ';
   rows=S.packs.map(k=>{const o=offerOfPack(k),miss=o.slots.filter(s=>!slotHasLink(s)).length;return `<li class="cat-r${k.on===false?' off':''}"><div class="cat-t"><b>${esc(k.title)}</b>${k.on===false?' <span class="tag off">ซ่อนอยู่</span>':''}<span class="muted small">${baht(o.price)} · ${o.parts.length} รายการ</span></div><div class="cat-s"><span class="lk ${miss?'no':'ok'}">${miss?'ขาดลิงก์ '+miss+' ไฟล์':'ลิงก์ครบ ✓'}</span></div><div class="cat-a"><button class="ib" data-act="tog-pack" data-id="${k.id}" aria-label="${k.on===false?'แสดงบนเพจ':'ซ่อนจากเพจ'}" title="${k.on===false?'แสดงบนเพจ':'ซ่อนจากเพจ'}">${ic(k.on===false?'unlock':'lock',16)}</button><button class="ib" data-act="edit-pack" data-id="${k.id}" aria-label="แก้ไข ${esc(k.title)}">${ic('edit',16)}</button><button class="ib" data-act="del-pack" data-id="${k.id}" aria-label="ลบ ${esc(k.title)}">${ic('trash',16)}</button></div></li>`;}).join('');
  }
- return `<section class="adm-grp"><div class="cat-top">${seg}${gradeSel}</div><p class="muted small">${help}</p><div class="pbtn">${addBtn}</div></section>
+ return `<section class="adm-grp"><div class="cat-top">${seg}${gradeSel}</div><p class="muted small">${help}</p><div class="pbtn">${addBtn}${(t==='ws'||t==='pack')?'':`<button class="btn" data-act="bulk-open" data-k="${t}">${ic('upload',16)} เพิ่มหลายรายการ (วางลิงก์)</button>`}</div></section>
  <section class="adm-grp"><ul class="cat-l">${rows||'<li class="muted">ยังไม่มีรายการ</li>'}</ul><p class="mini muted">ปุ่ม <b>คัดลอก</b> ข้างสถานะลิงก์จะถอดรหัสแล้วคัดลอกลิงก์จริงให้ เพื่อใช้แชร์ให้ผู้ซื้อโดยตรง · การแก้ไขมีผลกับผู้เข้าชมเมื่อกด “บันทึกขึ้นเพจ”</p></section>`;
 }
 /* ---------- ฟอร์มแผนการสอน / สื่อการสอน ---------- */
+
+const VAR_QUICK=['PDF','Word','PowerPoint','Excel','Canva','ZIP ชุดไฟล์','วิดีโอ','ลิงก์อ่านออนไลน์'];
+function varRowHTML(v,price,url){
+ return `<div class="var-r" data-vid="${esc(v.id)}"><input class="vl" type="text" placeholder="ชื่อรูปแบบ เช่น PDF / Word" value="${esc(v.label)}" aria-label="ชื่อรูปแบบไฟล์"><span class="vpw"><input class="vp" id="p-price-${esc(v.id)}" type="number" min="0" step="1" inputmode="numeric" placeholder="ไม่ขาย" value="${esc(price)}" aria-label="ราคา (บาท)"><em>บาท</em></span><input class="vu" id="p-link-${esc(v.id)}" type="text" inputmode="url" placeholder="ลิงก์ไฟล์ https://" value="${esc(url||'')}" autocomplete="off" aria-label="ลิงก์ไฟล์"><button type="button" class="ib" data-act="var-rm" aria-label="ลบรูปแบบนี้">${ic('trash',16)}</button></div>`;
+}
+function varEditorHTML(p){
+ const vars=(p.vars&&p.vars.length)?p.vars:[{id:'v'+uid(),label:'ไฟล์ PDF'}];
+ return `<fieldset class="fs span2"><legend>รูปแบบไฟล์ ราคา และลิงก์</legend><p class="muted small">เพิ่มได้หลายรูปแบบ (สูงสุด 8) ตั้งราคาแยกกันได้ · เว้นว่าง = ไม่เปิดขาย · ใส่ 0 = ฟรี · ลิงก์ที่มีราคาจะถูกเข้ารหัสและส่งให้ผู้ซื้อหลังตรวจยอด</p><div id="var-rows">${vars.map(v=>varRowHTML(v,p.price&&p.price[v.id]!=null?p.price[v.id]:'','')).join('')}</div><div class="pbtn var-q">${VAR_QUICK.map(l=>`<button type="button" class="btn sm ghost" data-act="var-add" data-l="${esc(l)}">+ ${esc(l)}</button>`).join('')}<button type="button" class="btn sm" data-act="var-add" data-l="">+ รูปแบบอื่น</button></div></fieldset>`;
+}
+function readVars(){
+ return $$('#var-rows .var-r').map(r=>{
+  const label=r.querySelector('.vl').value.trim(),pr=r.querySelector('.vp').value.trim(),url=r.querySelector('.vu').value.trim();
+  if(!label&&!pr&&!url)return null;
+  return {id:r.dataset.vid,label:label||'ไฟล์'};
+ }).filter(Boolean);
+}
 function prodFormHTML(kind,p){
- const cfg=PROD[kind],opt=(arr,sel)=>arr.map(a=>`<option value="${esc(a[0])}"${a[0]===sel?' selected':''}>${esc(a[1])}</option>`).join('');
- const priceRows=cfg.opts.map(([k,label,sl])=>{const v=p.price&&p.price[k]!=null?p.price[k]:'';return `<label class="pr-r" for="p-price-${k}"><span><b>${esc(label)}</b>${sl.length>1?`<small>ผู้ซื้อได้ ${sl.map(s=>slotLabel(kind,s)).join(' + ')}</small>`:''}</span><input id="p-price-${k}" type="number" min="0" step="1" inputmode="numeric" placeholder="ไม่ขาย" value="${esc(v)}"><em>บาท</em></label>`;}).join('');
+ const cfg=cfgK(kind,p),opt=(arr,sel)=>arr.map(a=>`<option value="${esc(a[0])}"${a[0]===sel?' selected':''}>${esc(a[1])}</option>`).join('');
+ const priceRows=cfg.opts.map(([k,label,sl])=>{const v=p.price&&p.price[k]!=null?p.price[k]:'';return `<label class="pr-r" for="p-price-${k}"><span><b>${esc(label)}</b>${sl.length>1?`<small>ผู้ซื้อได้ ${sl.map(s=>slotLab(cfg,s)).join(' + ')}</small>`:''}</span><input id="p-price-${k}" type="number" min="0" step="1" inputmode="numeric" placeholder="ไม่ขาย" value="${esc(v)}"><em>บาท</em></label>`;}).join('');
  const linkRows=cfg.slots.map(([s,l])=>`<label class="fld span2" for="p-link-${s}">${esc(l)}<input id="p-link-${s}" type="text" inputmode="url" placeholder="https://" autocomplete="off"></label>`).join('');
  return `${xBtn}<h2 class="md-h">${ui.wsEdit.id?'แก้ไข':'เพิ่ม'}${cfg.name}</h2><form id="prod-form" class="form" autocomplete="off" novalidate>
  <label class="fld span2" for="p-title">ชื่อ${cfg.name}<input id="p-title" type="text" value="${esc(p.title)}"></label>
- <label class="fld" for="p-grade">ระดับชั้น<select id="p-grade">${opt(GRADES.map(g=>[g,g]),p.grade)}</select></label>
- <label class="fld" for="p-strand">สาระการเรียนรู้<select id="p-strand">${opt(S.strands.map(s=>[s.id,s.short]),p.strand)}</select></label>
- ${kind==='plan'?`<label class="fld" for="p-term">ภาคเรียน<select id="p-term">${opt(TERMS.map(t=>[t,t]),p.term)}</select></label>`:''}
- <label class="fld" for="p-pages">${kind==='plan'?'จำนวนหน้า':'จำนวนสไลด์ / หน้า'}<input id="p-pages" type="number" min="0" max="999" value="${+p.pages||0}"></label>
- <label class="fld span2" for="p-note">รายละเอียดสั้น ๆ<textarea id="p-note" rows="2">${esc(p.note)}</textarea></label>
- <fieldset class="fs span2"><legend>ราคาแต่ละแบบ</legend><p class="muted small">เว้นว่าง = ไม่เปิดขายแบบนั้น · ใส่ 0 = ฟรี (ลิงก์เปิดให้ทุกคน) · ถ้ามีราคา ลิงก์จะถูกเข้ารหัสซ่อนไว้จนกว่าผู้ซื้อจะได้รับ</p>${priceRows}</fieldset>
- <fieldset class="fs span2"><legend>ลิงก์ไฟล์ (ส่งให้ผู้ซื้อทางอีเมลหลังตรวจยอด)</legend>${linkRows}</fieldset>
+ <label class="fld" for="p-grade">ระดับชั้น<select id="p-grade">${opt((cfg.anyGrade?[['ทุกระดับ','ทุกระดับ']]:[]).concat(GRADES.map(g=>[g,g])),p.grade)}</select></label>
+ <label class="fld" for="p-strand">สาระการเรียนรู้<select id="p-strand">${opt((cfg.anyGrade?[['gen','ทั่วไป / ไม่ระบุสาระ']]:[]).concat(S.strands.map(s=>[s.id,s.short])),p.strand)}</select></label>
+ ${(kind==='plan'||kind==='exam')?`<label class="fld" for="p-term">ภาคเรียน<select id="p-term">${opt(TERMS.map(t=>[t,t]),p.term)}</select></label>`:''}
+ <label class="fld" for="p-pages">${PAGE_LABEL[kind]}<input id="p-pages" type="number" min="0" max="999" value="${+p.pages||0}"></label>
+ ${cfg.flex?`<label class="fld span2" for="p-cat">ประเภท / หมวด (แสดงเป็นป้ายบนการ์ด เช่น แบบฝึกหัด, สรุปเนื้อหา, ใบความรู้, ชุดไฟล์)<input id="p-cat" type="text" value="${esc(p.cat||'')}" placeholder="ไม่ใส่ก็ได้"></label>`:''}<label class="fld span2" for="p-note">รายละเอียดสั้น ๆ<textarea id="p-note" rows="2">${esc(p.note)}</textarea></label>
+ ${cfg.flex?varEditorHTML(p):`<fieldset class="fs span2"><legend>ราคาแต่ละแบบ</legend><p class="muted small">เว้นว่าง = ไม่เปิดขายแบบนั้น · ใส่ 0 = ฟรี (ลิงก์เปิดให้ทุกคน) · ถ้ามีราคา ลิงก์จะถูกเข้ารหัสซ่อนไว้จนกว่าผู้ซื้อจะได้รับ</p>${priceRows}</fieldset>
+ <fieldset class="fs span2"><legend>ลิงก์ไฟล์ (ส่งให้ผู้ซื้อทางอีเมลหลังตรวจยอด)</legend>${linkRows}</fieldset>`}
  <label class="chk span2"><input type="checkbox" id="p-on"${p.on===false?'':' checked'}> แสดงบนหน้าเพจ (ปิดไว้ = ซ่อนจากผู้เข้าชม แต่ยังอยู่ในหลังบ้าน)</label>
  <div class="fld span2"><span>ภาพปก (ถ้าไม่ใส่ จะใช้ปกอัตโนมัติตามสาระ)</span><div class="up"><div class="pv-mini" id="f-prev">${prevMini()}</div><label class="btn sm" for="f-file">${ic('upload',16)} เลือกภาพ</label><input id="f-file" type="file" accept="image/*" data-upload="ws-img" hidden><button type="button" class="btn sm ghost" data-act="ws-img-rm">ลบภาพ</button></div></div>
  <p class="err" id="p-err" role="alert"></p>
@@ -2394,12 +2436,12 @@ function prodFormHTML(kind,p){
 }
 function openProdModal(kind,id){
  const cfg=PROD[kind],p=id?S[cfg.list].find(x=>x.id===id):null;
- const base=p||{id:'',on:true,title:'',grade:ui.grades[0]||'ป.4',strand:S.strands[0].id,term:'เทอม 1',pages:0,note:'',img:'',price:{},link:{}};
+ const base=p||{id:'',on:true,title:'',grade:PROD[kind].anyGrade?'ทุกระดับ':(ui.grades[0]||'ป.4'),strand:PROD[kind].anyGrade?'gen':S.strands[0].id,term:'เทอม 1',pages:0,note:'',cat:'',img:'',price:{},link:{}};
  ui.prodKind=kind;ui.wsEdit={id:p?p.id:null,img:base.img||''};
  openModal(prodFormHTML(kind,base),'md2');
  const t=$('#p-title');if(t)t.focus();
  if(p){const sv=$('#p-save');if(sv)sv.disabled=true;
-  Promise.all(cfg.slots.map(async([s])=>{const l=await slotPlain(p.id+'_'+s);const el=$('#p-link-'+s);if(el&&l&&!el.value)el.value=l;})).then(()=>{const b=$('#p-save');if(b)b.disabled=false;},()=>{const b=$('#p-save');if(b)b.disabled=false;});}
+  Promise.all(cfgK(kind,p).slots.map(async([s])=>{const l=await slotPlain(p.id+'_'+s);const el=$('#p-link-'+s);if(el&&l&&!el.value)el.value=l;})).then(()=>{const b=$('#p-save');if(b)b.disabled=false;},()=>{const b=$('#p-save');if(b)b.disabled=false;});}
 }
 async function saveProd(){
  const kind=ui.prodKind,cfg=PROD[kind],err=$('#p-err');
@@ -2407,11 +2449,13 @@ async function saveProd(){
  if(!title){err.textContent='กรุณาใส่ชื่อ'+cfg.name;$('#p-title').focus();return;}
  if(!ui.adminM){err.textContent='ต้องเข้าสู่ระบบผู้ดูแลก่อน เพื่อเข้ารหัสลิงก์ไฟล์';return;}
  const isNew=!ui.wsEdit.id,id=ui.wsEdit.id||(cfg.pre+uid());
- const price={};cfg.opts.forEach(([k])=>{const v=$('#p-price-'+k).value.trim();price[k]=v===''?'':Math.max(0,Math.round((Number(v)||0)*100)/100);});
- const rec0={id,price};
+ let vars=null,cfgS=cfg;
+ if(cfg.flex){vars=readVars();if(!vars.length){err.textContent='เพิ่มอย่างน้อย 1 รูปแบบไฟล์ (ใส่ชื่อ ราคา หรือลิงก์)';return;}cfgS=cfgK(kind,{vars});}
+ const price={};cfgS.opts.forEach(([k])=>{const v=$('#p-price-'+k).value.trim();price[k]=v===''?'':Math.max(0,Math.round((Number(v)||0)*100)/100);});
+ const rec0={id,price,vars};
  const link={};let paidNoLink=0;
  err.textContent='กำลังบันทึก…';
- for(const [s] of cfg.slots){
+ for(const [s] of cfgS.slots){
   let url=$('#p-link-'+s).value.trim();
   if(url&&!/^https?:\/\//i.test(url))url='https://'+url;
   if(!url){link[s]=EMPTY_REC();continue;}
@@ -2421,22 +2465,99 @@ async function saveProd(){
    link[s]={url:'',lock:await encLink(url,await wsToken(id+'_'+s),id+'_'+s)};
   }
  }
- cfg.opts.forEach(([k,,sl])=>{const v=price[k];if(v!==''&&v>0&&sl.some(s=>!(link[s].url||link[s].lock)))paidNoLink++;});
- const rec={id,on:$('#p-on').checked,title,grade:$('#p-grade').value,strand:$('#p-strand').value,term:kind==='plan'?$('#p-term').value:'',pages:Math.max(0,parseInt($('#p-pages').value,10)||0),note:$('#p-note').value.trim(),img:ui.wsEdit.img||'',price,link};
+ cfgS.opts.forEach(([k,,sl])=>{const v=price[k];if(v!==''&&v>0&&sl.some(s=>!(link[s].url||link[s].lock)))paidNoLink++;});
+ const rec={id,on:$('#p-on').checked,title,grade:$('#p-grade').value,strand:$('#p-strand').value,term:(kind==='plan'||kind==='exam')?$('#p-term').value:'',pages:Math.max(0,parseInt($('#p-pages').value,10)||0),note:$('#p-note').value.trim(),img:ui.wsEdit.img||'',price,link};
+ if(cfg.flex){rec.vars=vars;rec.cat=($('#p-cat').value||'').trim();}
  const list=S[cfg.list],ex=isNew?null:list.find(x=>x.id===id);
  if(ex)Object.assign(ex,rec);else list.push(rec);
  closeModal();touch();render();renderAdm();
  toast(paidNoLink?'บันทึกแล้ว แต่ยังมีแบบที่ขายแล้วไม่มีลิงก์ไฟล์ ใส่ลิงก์ก่อนส่งให้ผู้ซื้อ':'บันทึก'+cfg.name+'แล้ว');
 }
+
+/* ---------- เพิ่มหลายรายการพร้อมกัน (วางลิงก์) ---------- */
+const BULK_URL=/^(https?:\/\/\S+|www\.\S+|[a-z0-9-]+(\.[a-z0-9-]+)+\/\S*)$/i;
+function parseBulkLine(line){
+ line=line.trim();if(!line)return null;
+ let url='',price='',title='';
+ const parts=line.split(/\s*\|\s*|\t+/).map(x=>x.trim()).filter(Boolean);
+ if(parts.length>1){
+  parts.forEach(x=>{
+   if(BULK_URL.test(x)){if(!url)url=x;}
+   else if(/^ฟรี$/i.test(x)){if(price==='')price='0';}
+   else if(/^\d+(\.\d+)?\s*(บาท|฿)?$/.test(x)){if(price==='')price=x.replace(/[^\d.]/g,'');}
+   else if(!title)title=x;
+  });
+ }else{
+  const um=line.split(/\s+/).find(x=>BULK_URL.test(x));if(um)url=um;
+  let rest=url?line.replace(url,'').trim():line;
+  const pm=rest.match(/(?:^|\s)(\d+(?:\.\d+)?)\s*(?:บาท|฿)?\s*$/);
+  if(pm){price=pm[1];rest=rest.slice(0,pm.index).trim();}
+  else if(/\sฟรี$/.test(rest)){price='0';rest=rest.replace(/\sฟรี$/,'').trim();}
+  title=rest.replace(/[\-–—,:;|]+$/,'').trim();
+ }
+ return title?{title,price,url}:null;
+}
+function bulkMainOpt(kind,url){
+ if(kind==='media'&&/canva\.com/i.test(url||''))return 'canva';
+ return {plan:'pdf',media:'pdf',exam:'pdf',book:'pdf'}[kind]||null;
+}
+function openBulkModal(kind){
+ kind=PROD[kind]?kind:'exam';
+ const cfg=PROD[kind],opt=(arr,sel)=>arr.map(a=>`<option value="${esc(a[0])}"${a[0]===sel?' selected':''}>${esc(a[1])}</option>`).join('');
+ openModal(`${xBtn}<h2 class="md-h">เพิ่มหลายรายการพร้อมกัน</h2><form id="bulk-form" class="form" autocomplete="off" novalidate>
+  <label class="fld" for="bk-kind">ประเภท<select id="bk-kind">${opt(PROD_ORDER.map(k=>[k,PROD[k].name]),kind)}</select></label>
+  <label class="fld" for="bk-grade">ระดับชั้น (ใช้กับทุกรายการ)<select id="bk-grade">${opt([['ทุกระดับ','ทุกระดับ']].concat(GRADES.map(g=>[g,g])),PROD[kind].anyGrade?'ทุกระดับ':(ui.grades[0]||'ป.4'))}</select></label>
+  <label class="fld" for="bk-strand">สาระการเรียนรู้<select id="bk-strand">${opt([['gen','ทั่วไป / ไม่ระบุสาระ']].concat(S.strands.map(x=>[x.id,x.short])),PROD[kind].anyGrade?'gen':S.strands[0].id)}</select></label>
+  <label class="fld" for="bk-price">ราคาเริ่มต้น (บาท) สำหรับบรรทัดที่ไม่ได้ระบุราคา<input id="bk-price" type="number" min="0" step="1" inputmode="numeric" placeholder="เว้นว่าง = ยังไม่เปิดขาย"></label>
+  <label class="fld span2" for="bk-label" id="bk-labelw"${kind==='other'?'':' hidden'}>ชื่อรูปแบบไฟล์ (สำหรับ “ไฟล์อื่น ๆ”)<input id="bk-label" type="text" value="ไฟล์ PDF"></label>
+  <label class="fld span2" for="bk-text">วางรายการ บรรทัดละ 1 รายการ<textarea id="bk-text" rows="8" placeholder="ข้อสอบกลางภาค ป.4 เทอม 1 | 39 | https://drive.google.com/...&#10;ข้อสอบปลายภาค ป.4 เทอม 1 | 49 | https://drive.google.com/...&#10;(รูปแบบ: ชื่อ | ราคา | ลิงก์ ราคาและลิงก์ไม่ใส่ก็ได้ พิมพ์ฟรีหรือ 0 = แจกฟรี)"></textarea></label>
+  <p class="muted small span2">ลิงก์ที่วางจะเข้ารหัสแบบเดียวกับการเพิ่มทีละรายการ ระบบจะสร้างรายการใหม่ให้ทั้งหมด รายการที่ไม่มีลิงก์หรือราคาไปเติมต่อได้ที่ปุ่มแก้ไข (ข้อสอบ + เฉลย และรูปแบบอื่นของแต่ละประเภทก็ไปเพิ่มที่ปุ่มแก้ไข)</p>
+  <p class="err span2" id="bk-err" role="alert"></p>
+  <div class="form-a"><button type="button" class="btn" data-act="close-modal">ยกเลิก</button><button type="submit" class="btn pri" id="bk-save">สร้างรายการ</button></div></form>`,'md2');
+ const k=$('#bk-kind');if(k)k.addEventListener('change',()=>{const o=PROD[k.value];$('#bk-labelw').hidden=k.value!=='other';$('#bk-grade').value=o.anyGrade?'ทุกระดับ':(GRADES.includes($('#bk-grade').value)?$('#bk-grade').value:(ui.grades[0]||'ป.4'));$('#bk-strand').value=o.anyGrade?'gen':($('#bk-strand').value==='gen'?S.strands[0].id:$('#bk-strand').value);});
+ const t=$('#bk-text');if(t)t.focus();
+}
+async function saveBulk(){
+ const err=$('#bk-err'),kind=$('#bk-kind').value,cfg=PROD[kind];
+ if(!ui.adminM){err.textContent='ต้องเข้าสู่ระบบผู้ดูแลก่อน เพื่อเข้ารหัสลิงก์ไฟล์';return;}
+ const lines=$('#bk-text').value.split(/\r?\n/).map(parseBulkLine),ok=lines.filter(Boolean),bad=$('#bk-text').value.split(/\r?\n/).filter(x=>x.trim()).length-ok.length;
+ if(!ok.length){err.textContent='ยังไม่มีรายการ วางชื่อ (และราคา/ลิงก์ถ้ามี) บรรทัดละ 1 รายการ';return;}
+ const dp=$('#bk-price').value.trim(),grade=$('#bk-grade').value,strand=$('#bk-strand').value,label=($('#bk-label').value||'').trim()||'ไฟล์';
+ const anyPaid=ok.some(r=>{const p=r.price!==''?Number(r.price):(dp===''?null:Number(dp));return r.url&&p>0;});
+ if(anyPaid&&!S.shop.salt){err.textContent='ตั้งรหัสผู้ดูแลก่อน เพื่อเข้ารหัสลิงก์ที่มีราคา';return;}
+ const sv=$('#bk-save');sv.disabled=true;err.textContent='กำลังสร้างรายการ…';
+ let made=0,noLink=0,noPrice=0;
+ try{
+  for(const r of ok){
+   const id=cfg.pre+uid();let url=r.url;if(url&&!/^https?:\/\//i.test(url))url='https://'+url;
+   let vars=null,main=bulkMainOpt(kind,url);
+   if(cfg.flex){vars=[{id:'v'+uid(),label}];main=vars[0].id;}
+   const pr=r.price!==''?Math.max(0,Math.round(Number(r.price)*100)/100):(dp===''?'':Math.max(0,Math.round(Number(dp)*100)/100));
+   const price={};const c2=cfgK(kind,{vars});c2.opts.forEach(([k])=>{price[k]=k===main?pr:'';});
+   const rec0={id,price,vars};
+   const link={};c2.slots.forEach(([sl])=>{link[sl]=EMPTY_REC();});
+   const mainSlot=c2.opts.find(o=>o[0]===main)[2][0];
+   if(url){
+    if(slotFreeFor(rec0,price,mainSlot))link[mainSlot]={url,lock:''};
+    else link[mainSlot]={url:'',lock:await encLink(url,await wsToken(id+'_'+mainSlot),id+'_'+mainSlot)};
+   }else noLink++;
+   if(pr==='')noPrice++;
+   const rec={id,on:true,title:r.title,grade,strand,term:(kind==='plan'||kind==='exam')?'ตลอดปี':'',pages:0,note:'',img:'',price,link};
+   if(cfg.flex){rec.vars=vars;rec.cat='';}
+   S[cfg.list].push(rec);made++;
+  }
+ }catch(e){err.textContent='เกิดข้อผิดพลาดระหว่างสร้างรายการ: '+(e&&e.message||e);sv.disabled=false;if(made){touch();render();renderAdm();}return;}
+ closeModal();touch();render();renderAdm();
+ toast('สร้าง '+made+' รายการแล้ว'+(bad?' · ข้าม '+bad+' บรรทัดที่อ่านไม่ได้':'')+(noLink?' · '+noLink+' รายการยังไม่มีลิงก์':'')+(noPrice?' · '+noPrice+' รายการยังไม่ตั้งราคา (ยังไม่ขึ้นขาย)':''));
+}
 /* ---------- แพ็กเกจเหมา ---------- */
 function packCandidates(){
  const out=[];
  S.worksheets.forEach(w=>out.push(offerOfWs(w)));
- S.plans.forEach(p=>offersOfProd(p,true).forEach(o=>out.push(o)));
- S.media.forEach(p=>offersOfProd(p,true).forEach(o=>out.push(o)));
+ allProds().forEach(p=>offersOfProd(p,true).forEach(o=>out.push(o)));
  return out;
 }
-const KIND_NAME={ws:'ใบงาน',plan:'แผนการสอน',media:'สื่อการสอน'};
+const KIND_NAME={ws:'ใบงาน',plan:'แผนการสอน',media:'สไลด์/สื่อ',exam:'ข้อสอบ',book:'หนังสือ',other:'ไฟล์อื่น ๆ'};
 function packListFiltered(){
  const e=ui.packEdit,q=(e.q||'').trim().toLowerCase();
  return packCandidates().filter(o=>(e.type==='all'||o.kind===e.type)&&(e.grade==='all'||(o.sub||'').indexOf(e.grade)===0)&&(!q||(o.title+' '+o.label).toLowerCase().includes(q)));
@@ -2462,7 +2583,7 @@ function openPackModal(id){
   <label class="fld" for="pk-price">ราคาแพ็กเกจ (บาท) — กำหนดเอง<input id="pk-price" type="number" min="1" step="1" inputmode="numeric" value="${esc(b.price)}"></label>
   <label class="chk" style="align-self:end"><input type="checkbox" id="pk-on"${b.on===false?'':' checked'}> แสดงบนหน้าเพจ</label>
   <fieldset class="fs span2"><legend>รายการในแพ็กเกจ</legend>
-   <div class="pk-f"><select id="pk-type" aria-label="ประเภท"><option value="all">ทุกประเภท</option><option value="ws">ใบงาน</option><option value="plan">แผนการสอน</option><option value="media">สื่อการสอน</option></select><select id="pk-grade" aria-label="ระดับชั้น"><option value="all">ทุกระดับชั้น</option>${GRADES.map(g=>`<option>${g}</option>`).join('')}</select><input id="pk-q" type="search" placeholder="ค้นหาชื่อ" aria-label="ค้นหา"></div>
+   <div class="pk-f"><select id="pk-type" aria-label="ประเภท"><option value="all">ทุกประเภท</option><option value="ws">ใบงาน</option><option value="plan">แผนการสอน</option><option value="media">สไลด์/สื่อการสอน</option><option value="exam">ข้อสอบ</option><option value="book">หนังสือ</option><option value="other">ไฟล์อื่น ๆ</option></select><select id="pk-grade" aria-label="ระดับชั้น"><option value="all">ทุกระดับชั้น</option>${GRADES.map(g=>`<option>${g}</option>`).join('')}</select><input id="pk-q" type="search" placeholder="ค้นหาชื่อ" aria-label="ค้นหา"></div>
    <div class="pbtn" style="margin:.4rem 0"><button type="button" class="btn sm" data-act="pk-all">เลือกทั้งหมดที่แสดง</button><button type="button" class="btn sm ghost" data-act="pk-none">ล้างที่เลือกทั้งหมด</button></div>
    <div class="pk-box" id="pk-list">${packListInner()}</div><p class="small" id="pk-sum" style="margin-top:.4rem"></p></fieldset>
   <div class="fld span2"><span>ภาพปก (ไม่บังคับ)</span><div class="up"><div class="pv-mini" id="f-prev">${prevMini()}</div><label class="btn sm" for="f-file">${ic('upload',16)} เลือกภาพ</label><input id="f-file" type="file" accept="image/*" data-upload="ws-img" hidden><button type="button" class="btn sm ghost" data-act="ws-img-rm">ลบภาพ</button></div></div>
@@ -2529,6 +2650,9 @@ function ntShow(r){
 function act3(a,el,d){
  switch(a){
   case 'add-prod':openProdModal(d.k,null);break;
+  case 'var-add':{const box=$('#var-rows');if(!box)break;if(box.children.length>=8){toast('เพิ่มได้สูงสุด 8 รูปแบบ');break;}box.insertAdjacentHTML('beforeend',varRowHTML({id:'v'+uid(),label:d.l||''},'',''));const r=box.lastElementChild,f=r.querySelector(d.l?'.vp':'.vl');if(f)f.focus();break;}
+  case 'var-rm':{const r=el.closest('.var-r'),box=$('#var-rows');if(r&&box){if(box.children.length<=1){r.querySelectorAll('input').forEach(x=>{x.value='';});}else r.remove();}break;}
+  case 'bulk-open':openBulkModal(d.k);break;
   case 'edit-prod':{const p=findProd(d.id);if(p)openProdModal(prodKind(p),p.id);break;}
   case 'del-prod':{const p=findProd(d.id);if(!p)break;ask('ลบ “'+p.title+'” ออกจากเพจหรือไม่ (ถ้าอยู่ในแพ็กเกจ รายการนี้จะไม่ถูกนับในแพ็กเกจอีก)',()=>{const l=S[PROD[prodKind(p)].list];l.splice(l.indexOf(p),1);touch();render();renderAdm();},'ลบ');break;}
   case 'tog-prod':{const p=findProd(d.id);if(p){p.on=p.on===false;touch();render();renderAdm();}break;}
@@ -2560,6 +2684,7 @@ function act3Submit(e){
  const id=e.target.id;
  if(id==='prod-form'){e.preventDefault();saveProd();return true;}
  if(id==='pack-form'){e.preventDefault();savePack();return true;}
+ if(id==='bulk-form'){e.preventDefault();saveBulk();return true;}
  return false;
 }
 function act3Input(t){
